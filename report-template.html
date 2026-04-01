@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: 11pt;
+    line-height: 1.55;
+    color: #1a1a1a;
+  }
+
+  .header {
+    text-align: center;
+    padding: 30px 0 20px;
+    border-bottom: 3px solid #2563eb;
+    margin-bottom: 25px;
+  }
+
+  .header h1 {
+    font-size: 22pt;
+    font-weight: 700;
+    color: #2563eb;
+    letter-spacing: -0.5px;
+  }
+
+  .header .subtitle {
+    font-size: 10pt;
+    color: #64748b;
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+
+  .client-info {
+    background: #f1f5f9;
+    border-radius: 8px;
+    padding: 14px 20px;
+    margin-bottom: 25px;
+    font-size: 10.5pt;
+  }
+
+  .client-info strong { color: #2563eb; }
+
+  h2 {
+    font-size: 14pt;
+    font-weight: 700;
+    color: #2563eb;
+    margin: 28px 0 10px;
+    padding-bottom: 5px;
+    border-bottom: 1.5px solid #e2e8f0;
+  }
+
+  h3 {
+    font-size: 12pt;
+    font-weight: 600;
+    color: #334155;
+    margin: 18px 0 6px;
+  }
+
+  .time-block {
+    background: #f8fafc;
+    border-left: 3px solid #2563eb;
+    padding: 12px 16px;
+    margin: 12px 0;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .time-block h3 {
+    margin: 0 0 8px;
+    color: #2563eb;
+    font-size: 11pt;
+  }
+
+  .time-block .note {
+    font-size: 9.5pt;
+    color: #64748b;
+    font-style: italic;
+    margin-top: 6px;
+  }
+
+  .supplement-item {
+    margin: 6px 0;
+    padding-left: 12px;
+    border-left: 2px solid #cbd5e1;
+  }
+
+  .supplement-item .name { font-weight: 600; }
+  .supplement-item .dosage { color: #475569; }
+  .supplement-item .instructions { font-size: 10pt; color: #64748b; margin-top: 2px; }
+
+  .link-section a {
+    color: #2563eb;
+    text-decoration: none;
+  }
+
+  .link-section a:hover { text-decoration: underline; }
+
+  .link-item {
+    margin: 8px 0;
+    padding: 8px 12px;
+    background: #f8fafc;
+    border-radius: 6px;
+  }
+
+  .link-item .name { font-weight: 600; }
+  .link-item .desc { font-size: 10pt; color: #64748b; }
+  .link-item .discount { font-size: 9.5pt; color: #059669; font-weight: 500; }
+
+  .meeting-notes {
+    background: #fafafa;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 15px 0;
+    font-size: 10.5pt;
+    white-space: pre-wrap;
+  }
+
+  .next-steps {
+    background: #eff6ff;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 20px 0;
+  }
+
+  .next-steps ol { padding-left: 18px; }
+  .next-steps li { margin: 6px 0; }
+
+  .footer {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 15px;
+    border-top: 2px solid #e2e8f0;
+    color: #64748b;
+    font-size: 10pt;
+  }
+
+  .footer .name {
+    font-size: 13pt;
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     INSTRUCTIONS FOR CLAUDE:
+
+     When generating the report, copy this entire HTML template
+     and fill in the sections marked with {{PLACEHOLDER}}.
+
+     Save the completed HTML to a file like "report-clientname.html"
+     then run: node generate-pdf.js report-clientname.html
+     ============================================================ -->
+
+<div class="header">
+  <h1>Dr. Tyler Panzner</h1>
+  <div class="subtitle">Genetic Deep Dive — Personalized Protocol</div>
+</div>
+
+<div class="client-info">
+  <strong>Client:</strong> {{CLIENT_NAME}}<br>
+  <strong>Date:</strong> {{CONSULTATION_DATE}}<br>
+  <strong>Email:</strong> {{CLIENT_EMAIL}}
+</div>
+
+<p>Hello! I hope you enjoyed your Genetic Deep Dive Consultation Call!</p>
+
+<h2>Important Emails to Check</h2>
+
+<h3>1. Fathom Recording</h3>
+<p>Check your inbox for an email from <strong>"Fathom"</strong> titled <em>"Recap of your meeting with Dr. Tyler Panzner"</em>. Click "View Meeting" to access your call recording and Personal Health Co-pilot.</p>
+<p>Please watch the short video below to learn how to make the most of your Genetic Deep Dive!</p>
+<p>This is a very useful tool to ask questions about your consultation and protocol moving forward.</p>
+<!-- TODO: Replace with actual video link -->
+<p><a href="{{FATHOM_VIDEO_URL}}"><strong>Watch This Video</strong></a></p>
+
+<h3>2. SelfDecode</h3>
+<p>Check for an email from <strong>"SelfDecode"</strong> titled <em>"Welcome to SelfDecode"</em>. You have a 1-year membership to browse hundreds of SelfDecode's genetic reports.</p>
+<p>Please watch the short video below if you want to learn how to navigate SelfDecode:</p>
+<!-- TODO: Replace with actual training video link -->
+<p><a href="{{SELFDECODE_TRAINING_URL}}"><strong>Self Decode Mini Training</strong></a></p>
+
+<h3>3. Fullscript</h3>
+<p>Check for an email from <strong>"Dr. Tyler Panzner at FullScript"</strong> titled <em>"Your dependent's plan is ready."</em> This is my online supplement dispensary that will have most of your supplement recommendations.</p>
+
+<h2 class="link-section">Non-Fullscript Supplement Links</h2>
+<p>Below are links to other supplements in your protocol (not on FullScript — order separately):</p>
+
+<!-- {{NON_FULLSCRIPT_LINKS}}
+     For each relevant supplement, insert a block like:
+
+     <div class="link-item">
+       <div class="name">Supplement Name</div>
+       <div class="desc">Description / instructions</div>
+       <div class="discount">Code "DRPANZ" saves X%</div>
+       <a href="URL">Order Here</a>
+     </div>
+-->
+
+<h2>Your Full Supplement Protocol Breakdown</h2>
+
+<!-- {{SUPPLEMENT_PROTOCOL}}
+     For each time block, insert:
+
+     <div class="time-block">
+       <h3>First thing in AM (fasted)</h3>
+       <div class="supplement-item">
+         <div class="name">Supplement Name</div>
+         <div class="dosage">Dosage info</div>
+         <div class="instructions">Any special instructions or notes</div>
+       </div>
+       <div class="note">Wait at least 20 minutes before eating.</div>
+     </div>
+
+     Time blocks to include (only if client has supplements for that window):
+     - First thing in AM (fasted)
+     - With Breakfast (include note: "Make sure you eat at least half of breakfast before taking pills. You want to make sure there's food in stomach")
+     - With Other Meals
+     - During the Day as Needed for Stress
+     - Before Exercise (15-20 min prior)
+     - Leading up to Bed Time (1-2 hours before)
+     - 20-30 min before bed
+-->
+
+<h2>Your Notes From Our Meeting</h2>
+<div class="meeting-notes">
+{{MEETING_NOTES}}
+</div>
+
+<h2>Next Steps</h2>
+<div class="next-steps">
+  <p>Let's run this protocol for 4-6 weeks (ideally no longer than 8 weeks) then get bloodwork done. This is important to monitor progress over time.</p>
+  <!-- TODO: Replace with actual Client Resources page link -->
+  <p><strong><a href="{{CLIENT_RESOURCES_URL}}">Click the link below to access the Client Resources page in order to:</a></strong></p>
+  <ol>
+    <li>Order Bloodwork</li>
+    <li>View what blood markers I'd like to see you get if you want to get the bloods done by your own doctor or if you live outside of the USA or in New York/Rhode Island/New Jersey. (You can show them the panel and see what they can order for you)</li>
+    <li>Book your follow-up appointments</li>
+    <li>Upload new labs or supplements you add in (but we recommend sticking to the protocol above to start)</li>
+  </ol>
+</div>
+
+<div class="footer">
+  <div class="name">Dr. Tyler Panzner</div>
+  <p>Best of luck getting started with your protocol. Take Care!</p>
+</div>
+
+</body>
+</html>

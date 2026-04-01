@@ -1,0 +1,4 @@
+slack-config.env
+node_modules/
+*.pdf
+.claude/settings.json
